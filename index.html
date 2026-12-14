@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KFANIme · Tienda de anime en La Vega</title>
+<meta name="description" content="KFANIme: llaveros, collares, ropa, figuras y tazas de anime en La Vega, República Dominicana.">
+<meta property="og:title" content="KFANIme · Tienda de anime en La Vega"><meta property="og:description" content="Lleva contigo a los personajes que te importan."><meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0F1218;--bg2:#171B24;--tx:#ECE9E4;--mu:#9AA0AD;--ac:#FF4B2B;--ln:#262B36;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*:before,*:after{box-sizing:inherit}html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif}body.lock{overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",Inter,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}.muted,small{color:var(--mu)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(15,18,24,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;max-width:1150px;margin:auto}
+.logo{font-size:1.5rem;font-weight:800;text-decoration:none}.logo b{color:var(--ac)}
+nav{display:flex;gap:18px;overflow-x:auto;padding:0 18px 8px;max-width:1150px;margin:auto;font-size:.9rem;white-space:nowrap}
+nav a{text-decoration:none;color:var(--mu)}nav a:hover{color:var(--tx)}
+.btn{display:inline-block;background:var(--ac);color:#fff;border:0;border-radius:99px;padding:11px 22px;font:600 .95rem Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.btn.g{background:transparent;border:1px solid var(--ln);color:var(--tx)}.btn.sm{padding:8px 16px}
+section{padding:72px 18px;max-width:1150px;margin:auto}h2{font-size:clamp(1.8rem,5vw,2.8rem);margin-bottom:10px}
+.hero{display:grid;gap:36px;padding-top:56px}.hero h1{font-size:clamp(2.6rem,9vw,5rem);font-weight:800}.hero h1 em{font-style:normal;color:var(--ac)}
+.hero p{color:var(--mu);font-size:1.1rem;max-width:34ch}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.media{aspect-ratio:4/3;border:1px dashed var(--ln);border-radius:20px;display:grid;place-items:center;color:var(--mu);font-size:.85rem;background:radial-gradient(circle at 70% 30%,#2a1812,var(--bg2))}
+@media(min-width:800px){.hero{grid-template-columns:1.1fr 1fr;align-items:center}}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}@media(min-width:800px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{background:var(--bg2);border:1px solid var(--ln);border-radius:16px;padding:22px 16px;min-height:110px;text-align:left;color:var(--tx);font:600 1rem "Bricolage Grotesque",sans-serif;cursor:pointer;transition:.25s;display:flex;flex-direction:column;justify-content:flex-end}
+.tile:hover,.tile.on{border-color:var(--ac);transform:translateY(-3px)}.tile small{font:400 .8rem Inter}
+.tools{display:grid;gap:10px;margin:24px 0;grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}
+input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--ln);color:var(--tx);border-radius:12px;padding:11px 14px;font:inherit}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(min-width:800px){.tools{grid-template-columns:2fr 1fr 1fr auto}.tools input{grid-column:auto}}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(min-width:800px){.grid{grid-template-columns:repeat(4,1fr);gap:20px}}
+.card{background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer;font:inherit}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block;transition:transform .35s}.card:hover img{transform:scale(1.03)}
+.ci{padding:10px 2px}.ci small{display:block}.ci b{display:block;font-weight:600;margin:2px 0 6px}.row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.st{font-style:normal;font-size:.72rem;padding:3px 9px;border-radius:99px;border:1px solid var(--ln)}.st.ok{color:#6FE3A1;border-color:#2a5a43}.st.pe{color:#FFC36B;border-color:#5a4a2a}.st.ag{color:var(--mu)}
+.empty{color:var(--mu);padding:30px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.chip{background:var(--bg2);border:1px solid var(--ln);color:var(--tx);border-radius:99px;padding:8px 16px;cursor:pointer;font:inherit}.chip.on{background:var(--ac);border-color:var(--ac)}
+.two{display:grid;gap:28px}@media(min-width:800px){.two{grid-template-columns:1fr 1fr}}
+details{border-bottom:1px solid var(--ln);padding:14px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--mu);margin:8px 0 0}
+footer{border-top:1px solid var(--ln);padding:30px 18px 90px;text-align:center;color:var(--mu);font-size:.85rem}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.ov{position:fixed;inset:0;background:rgba(5,7,10,.82);z-index:40;display:none;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 40px}.ov.show{display:block}
+.pan{background:var(--bg2);border:1px solid var(--ln);border-radius:20px;max-width:640px;margin:auto;padding:20px}
+.pan img{width:100%;border-radius:14px;aspect-ratio:1;object-fit:cover;margin-bottom:14px}.pan h3{font-size:1.6rem;margin:6px 0}
+.x{float:right;background:none;border:0;color:var(--tx);font-size:1.6rem;cursor:pointer}
+.arow{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-top:8px;color:var(--tx);text-align:left;cursor:pointer;font:inherit}.arow small{display:block}
+label{display:block;font-size:.8rem;color:var(--mu);margin:12px 0 4px}.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#adminBtn{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><div class="bar"><a class="logo" href="#top">KFAN<b>I</b>me</a><a class="btn sm" id="waTop" href="#">WhatsApp</a></div>
+<nav><a href="#series">Series</a><a href="#categorias">Categorías</a><a href="#catalogo">Catálogo</a><a href="#regalos">Regalos</a><a href="#nosotros">Nosotros</a><a href="#visitanos">Visítanos</a><a href="#faq">Preguntas</a></nav></header>
+<main id="top">
+<section class="hero"><div><h1>Lleva contigo a los personajes <em>que te importan</em>.</h1><p>Llaveros, ropa, figuras y más de tus series favoritas, desde La Vega.</p>
+<div class="cta"><a class="btn" href="#catalogo">Ver colección</a><a class="btn g" id="waHero" href="#">Escribir por WhatsApp</a></div></div>
+<div class="media">[Espacio para imagen o video corto del producto]</div></section>
+<section id="series"><h2>Explora por serie</h2><p class="muted">Un fan busca por historia, no por tipo de producto.</p><div class="tiles" id="serTiles" data-dyn></div></section>
+<section id="categorias"><h2>Explora por categoría</h2><div class="tiles" id="catTiles" data-dyn></div></section>
+<section id="catalogo"><h2>Catálogo</h2>
+<div class="tools"><input id="q" type="search" placeholder="Buscar producto, serie o categoría" aria-label="Buscar"><select id="fs" aria-label="Serie" data-dyn></select>
+<select id="fm" aria-label="Precio"><option value="">Cualquier precio</option><option value="0-500">Hasta RD$500</option><option value="500-1500">RD$500 – 1,500</option><option value="1500-999999">Más de RD$1,500</option></select><button class="btn g" id="clr">Limpiar</button></div>
+<div class="grid" id="grid" data-dyn></div></section>
+<section id="regalos"><h2>Regalos</h2><p class="muted">Elige para quién es y cuánto quieres gastar.</p>
+<div class="chips" id="gw"><button class="chip on" data-w="0">Para ti</button><button class="chip" data-w="1">Para regalar</button></div>
+<div class="chips" id="gb"><button class="chip on" data-b="">Todos los precios</button><button class="chip" data-b="0-500">Hasta RD$500</button><button class="chip" data-b="500-1500">RD$500 – 1,500</button><button class="chip" data-b="1500-999999">Más de RD$1,500</button></div>
+<div class="grid" id="gg" data-dyn></div></section>
+<section id="nosotros" class="two"><div><h2>Quiénes somos</h2></div><div><p>KFANIme es una tienda de anime en La Vega. Elegimos cada pieza pensando en fans, en quienes buscan un regalo y en coleccionistas.</p><p class="muted">[EDITAR: cuenta aquí la historia real de la tienda.]</p></div></section>
+<section id="visitanos" class="two"><div><h2>Visítanos</h2><p>[DIRECCIÓN], La Vega, República Dominicana<br>[HORARIO]</p><p class="muted">[CÓMO LLEGAR]</p></div><div><p>TikTok: [USUARIO DE TIKTOK]<br>Instagram: [USUARIO DE INSTAGRAM]</p><a class="btn g" id="waVis" href="#">Escríbenos</a></div></section>
+<section id="faq"><h2>Preguntas frecuentes</h2>
+<details><summary>¿Hacen cambios?</summary><p>[EDITAR: política de cambios.]</p></details>
+<details><summary>¿Cuánto tarda la entrega?</summary><p>[EDITAR: tiempos y zonas de entrega.]</p></details>
+<details><summary>¿Cómo funcionan los pedidos por encargo?</summary><p>[EDITAR: plazos, abono y condiciones.]</p></details>
+<details><summary>¿Qué formas de pago aceptan?</summary><p>[EDITAR: formas de pago.]</p></details></section>
+</main>
+<footer>© KFANIme · La Vega, RD<br>Las marcas y personajes pertenecen a sus respectivos titulares. Esta tienda no está afiliada a ellos.</footer>
+<a class="btn wa" id="waFab" href="#">WhatsApp</a>
+<div class="ov" id="modal"><div class="pan"><button class="x" id="mx" aria-label="Cerrar">×</button><div id="mBody" data-dyn></div></div></div>
+<!--
+  CÓMO EDITAR TUS PRODUCTOS
+  Cada producto es una línea en la lista de abajo. Para agregar uno, copia una línea y cambia los datos:
+  id (único), n (nombre), s (serie), c (categoría), p (precio, solo número), st ("Disponible", "Por encargo" o "Agotado"),
+  g (true si es buen regalo), d (descripción), img (link https de la foto).
+  Tu número de WhatsApp va en "wa": solo dígitos con código de país, ejemplo 18091234567.
+  No pongas aquí costos ni stock: llévalos en una hoja de cálculo privada.
+-->
+<script id="data" type="application/json">{"wa":"NÚMERO","products":[
+{"id":"p1","n":"Llavero Héroe de fuego","s":"Colección Shonen","c":"Llaveros","p":250,"st":"Disponible"},
+{"id":"p2","n":"Llavero Espada del alba","s":"Colección Fantasía","c":"Llaveros","p":300,"st":"Disponible","g":true},
+{"id":"p3","n":"Collar Medallón místico","s":"Colección Fantasía","c":"Collares","p":450,"st":"Disponible","g":true},
+{"id":"p4","n":"Collar Insignia del clan","s":"Colección Shonen","c":"Collares","p":400,"st":"Por encargo"},
+{"id":"p5","n":"Pulsera Cuentas del destino","s":"Colección Fantasía","c":"Pulseras","p":350,"st":"Disponible","g":true},
+{"id":"p6","n":"Pulsera Piloto estelar","s":"Colección Mecha","c":"Pulseras","p":350,"st":"Agotado"},
+{"id":"p7","n":"Hoodie Rival eterno","s":"Colección Shonen","c":"Ropa y abrigos","p":2200,"st":"Por encargo","g":true},
+{"id":"p8","n":"Chaqueta Escuadrón Alfa","s":"Colección Mecha","c":"Ropa y abrigos","p":2800,"st":"Disponible"},
+{"id":"p9","n":"Figura Guerrero de pie","s":"Colección Shonen","c":"Figuras","p":1800,"st":"Disponible","g":true},
+{"id":"p10","n":"Figura Mecha clásico","s":"Colección Mecha","c":"Figuras","p":3200,"st":"Por encargo"},
+{"id":"p11","n":"Taza Tarde de té","s":"Colección Slice of Life","c":"Tazas","p":600,"st":"Disponible","g":true},
+{"id":"p12","n":"Tote Club escolar","s":"Colección Slice of Life","c":"Accesorios","p":500,"st":"Disponible"}]}</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),P=D.products,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const CATS=['Llaveros','Collares','Pulseras','Ropa y abrigos','Figuras','Tazas','Accesorios'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'RD$'+Number(n).toLocaleString('es-DO');
+const stc=s=>s==='Disponible'?'ok':s==='Por encargo'?'pe':'ag';
+const ph=p=>{let h=0;for(const c of p.n)h=(h*31+c.charCodeAt(0))%360;return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="hsl(${h} 50% 30%)"/><stop offset="1" stop-color="hsl(${(h+50)%360} 55% 12%)"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><text x="200" y="208" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#fff" fill-opacity=".5">FOTO DE MUESTRA</text></svg>`)};
+const src=p=>/^https:\/\//.test(p.img||'')?p.img:ph(p);
+const wa=t=>`https://wa.me/${D.wa}?text=`+encodeURIComponent(t);
+['waTop','waHero','waVis','waFab'].forEach(i=>$('#'+i).href=wa('Hola, quiero información sobre KFANIme.'));
+const card=p=>`<button class="card" data-id="${esc(p.id)}"><img loading="lazy" src="${esc(src(p))}" alt="${esc(p.n)}, ${esc(p.s)}"><div class="ci"><small>${esc(p.s)}</small><b>${esc(p.n)}</b><div class="row"><span>${money(p.p)}</span><i class="st ${stc(p.st)}">${esc(p.st)}</i></div></div></button>`;
+const inR=(p,m)=>{if(!m)return true;const[a,b]=m.split('-').map(Number);return p.p>=a&&p.p<b};
+const f={q:'',c:'',s:'',m:''};
+function draw(){
+ const sers=[...new Set(P.map(p=>p.s))];
+ $('#serTiles').innerHTML=sers.map(s=>`<button class="tile ${f.s===s?'on':''}" data-s="${esc(s)}">${esc(s)}<small>${P.filter(p=>p.s===s).length} productos</small></button>`).join('');
+ $('#catTiles').innerHTML=CATS.map(c=>`<button class="tile ${f.c===c?'on':''}" data-c="${esc(c)}">${esc(c)}<small>${P.filter(p=>p.c===c).length} productos</small></button>`).join('');
+ $('#fs').innerHTML='<option value="">Todas las series</option>'+sers.map(s=>`<option ${f.s===s?'selected':''}>${esc(s)}</option>`).join('');
+ const L=P.filter(p=>(!f.c||p.c===f.c)&&(!f.s||p.s===f.s)&&(!f.q||(p.n+p.s+p.c).toLowerCase().includes(f.q))&&inR(p,f.m));
+ $('#grid').innerHTML=L.length?L.map(card).join(''):'<p class="empty">No encontramos productos con esos filtros.</p>';
+ const w=$('#gw .on').dataset.w==='1',b=$('#gb .on').dataset.b,G=P.filter(p=>(!w||p.g)&&inR(p,b));
+ $('#gg').innerHTML=G.length?G.map(card).join(''):'<p class="empty">Aún no hay productos en esta selección.</p>';
+}
+$('#q').oninput=e=>{f.q=e.target.value.trim().toLowerCase();draw()};
+$('#fs').onchange=e=>{f.s=e.target.value;draw()};$('#fm').onchange=e=>{f.m=e.target.value;draw()};
+$('#clr').onclick=()=>{f.q=f.c=f.s=f.m='';$('#q').value='';$('#fm').value='';draw()};
+['#gw','#gb'].forEach(s=>$(s).onclick=e=>{const c=e.target.closest('.chip');if(!c)return;$$(s+' .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');draw()});
+document.addEventListener('click',e=>{
+ const t=e.target.closest('.tile');if(t){if(t.dataset.s!==undefined)f.s=f.s===t.dataset.s?'':t.dataset.s;else f.c=f.c===t.dataset.c?'':t.dataset.c;draw();$('#catalogo').scrollIntoView();return}
+ const c=e.target.closest('.card');if(c)openP(P.find(p=>p.id===c.dataset.id));
+ });
+const open=(id,on)=>{$(id).classList.toggle('show',on);document.body.classList.toggle('lock',on)};
+function openP(p){if(!p)return;$('#mBody').innerHTML=`<img src="${esc(src(p))}" alt="${esc(p.n)}"><small>${esc(p.s)} · ${esc(p.c)}</small><h3>${esc(p.n)}</h3><p><b>${money(p.p)}</b> <i class="st ${stc(p.st)}">${esc(p.st)}</i></p><p class="muted">${esc(p.d||'Descripción de muestra: edítala desde el panel.')}</p><a class="btn" href="${wa(`Hola, me interesa ${p.n} (${money(p.p)}). ¿Está disponible?`)}">Consultar por WhatsApp</a>`;open('#modal',true)}
+$('#mx').onclick=()=>open('#modal',false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){open('#modal',false)}});
+draw();
+</script></body></html>
