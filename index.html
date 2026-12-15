@@ -50,8 +50,11 @@ footer{border-top:1px solid var(--ln);padding:30px 18px 90px;text-align:center;c
 label{display:block;font-size:.8rem;color:var(--mu);margin:12px 0 4px}.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #adminBtn{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.pan .ci2 img{width:56px;height:56px;aspect-ratio:auto;margin:0;border-radius:10px}.ci2{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}.ci2>span:nth-child(2){flex:1}
+.qty{display:flex;align-items:center;gap:10px}.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--ln);background:var(--bg);color:var(--tx);cursor:pointer;font-size:1.1rem}
+.tot{display:flex;justify-content:space-between;font-size:1.2rem;margin:16px 0}
 </style></head><body>
-<header><div class="bar"><a class="logo" href="#top">KFAN<b>I</b>me</a><a class="btn sm" id="waTop" href="#">WhatsApp</a></div>
+<header><div class="bar"><a class="logo" href="#top">KFAN<b>I</b>me</a><div style="display:flex;gap:8px"><button class="btn g sm" id="cartBtn">Carrito (<span id="cc">0</span>)</button><a class="btn sm" id="waTop" href="#">WhatsApp</a></div></div>
 <nav><a href="#series">Series</a><a href="#categorias">Categorías</a><a href="#catalogo">Catálogo</a><a href="#regalos">Regalos</a><a href="#nosotros">Nosotros</a><a href="#visitanos">Visítanos</a><a href="#faq">Preguntas</a></nav></header>
 <main id="top">
 <section class="hero"><div><h1>Lleva contigo a los personajes <em>que te importan</em>.</h1><p>Llaveros, ropa, figuras y más de tus series favoritas, desde La Vega.</p>
@@ -78,38 +81,22 @@ label{display:block;font-size:.8rem;color:var(--mu);margin:12px 0 4px}.f2{displa
 <footer>© KFANIme · La Vega, RD<br>Las marcas y personajes pertenecen a sus respectivos titulares. Esta tienda no está afiliada a ellos.</footer>
 <a class="btn wa" id="waFab" href="#">WhatsApp</a>
 <div class="ov" id="modal"><div class="pan"><button class="x" id="mx" aria-label="Cerrar">×</button><div id="mBody" data-dyn></div></div></div>
-<!--
-  CÓMO EDITAR TUS PRODUCTOS
-  Cada producto es una línea en la lista de abajo. Para agregar uno, copia una línea y cambia los datos:
-  id (único), n (nombre), s (serie), c (categoría), p (precio, solo número), st ("Disponible", "Por encargo" o "Agotado"),
-  g (true si es buen regalo), d (descripción), img (link https de la foto).
-  Tu número de WhatsApp va en "wa": solo dígitos con código de país, ejemplo 18091234567.
-  No pongas aquí costos ni stock: llévalos en una hoja de cálculo privada.
--->
-<script id="data" type="application/json">{"wa":"NÚMERO","products":[
-{"id":"p1","n":"Llavero Héroe de fuego","s":"Colección Shonen","c":"Llaveros","p":250,"st":"Disponible"},
-{"id":"p2","n":"Llavero Espada del alba","s":"Colección Fantasía","c":"Llaveros","p":300,"st":"Disponible","g":true},
-{"id":"p3","n":"Collar Medallón místico","s":"Colección Fantasía","c":"Collares","p":450,"st":"Disponible","g":true},
-{"id":"p4","n":"Collar Insignia del clan","s":"Colección Shonen","c":"Collares","p":400,"st":"Por encargo"},
-{"id":"p5","n":"Pulsera Cuentas del destino","s":"Colección Fantasía","c":"Pulseras","p":350,"st":"Disponible","g":true},
-{"id":"p6","n":"Pulsera Piloto estelar","s":"Colección Mecha","c":"Pulseras","p":350,"st":"Agotado"},
-{"id":"p7","n":"Hoodie Rival eterno","s":"Colección Shonen","c":"Ropa y abrigos","p":2200,"st":"Por encargo","g":true},
-{"id":"p8","n":"Chaqueta Escuadrón Alfa","s":"Colección Mecha","c":"Ropa y abrigos","p":2800,"st":"Disponible"},
-{"id":"p9","n":"Figura Guerrero de pie","s":"Colección Shonen","c":"Figuras","p":1800,"st":"Disponible","g":true},
-{"id":"p10","n":"Figura Mecha clásico","s":"Colección Mecha","c":"Figuras","p":3200,"st":"Por encargo"},
-{"id":"p11","n":"Taza Tarde de té","s":"Colección Slice of Life","c":"Tazas","p":600,"st":"Disponible","g":true},
-{"id":"p12","n":"Tote Club escolar","s":"Colección Slice of Life","c":"Accesorios","p":500,"st":"Disponible"}]}</script>
+<div class="ov" id="cart"><div class="pan"><button class="x" id="cx" aria-label="Cerrar">×</button><div id="cBody"></div></div></div>
 <script>
-const D=JSON.parse(document.getElementById('data').textContent),P=D.products,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let D={wa:'',products:[]},P=[];const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const CATS=['Llaveros','Collares','Pulseras','Ropa y abrigos','Figuras','Tazas','Accesorios'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'RD$'+Number(n).toLocaleString('es-DO');
-const stc=s=>s==='Disponible'?'ok':s==='Por encargo'?'pe':'ag';
+const stc=s=>s==='Disponible'||s==='Personalizado'?'ok':s==='Por encargo'?'pe':'ag';
+/* STOCK: q = unidades (vacío = sin control), pz = personalizado (siempre disponible) */
+const maxQ=p=>p.pz||p.st==='Por encargo'||typeof p.q!=='number'?99:p.q;
+const eff=p=>p.pz?'Personalizado':p.st==='Por encargo'?'Por encargo':typeof p.q==='number'?(p.q>0?'Disponible':'Agotado'):p.st;
+const low=p=>typeof p.q==='number'&&!p.pz&&p.st!=='Por encargo'&&p.q>0&&p.q<=5?`<p class="muted">${p.q===1?'Última unidad':'Quedan '+p.q}</p>`:'';
 const ph=p=>{let h=0;for(const c of p.n)h=(h*31+c.charCodeAt(0))%360;return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="hsl(${h} 50% 30%)"/><stop offset="1" stop-color="hsl(${(h+50)%360} 55% 12%)"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><text x="200" y="208" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#fff" fill-opacity=".5">FOTO DE MUESTRA</text></svg>`)};
-const src=p=>/^https:\/\//.test(p.img||'')?p.img:ph(p);
+const src=p=>/^(https:\/\/|images\/)/.test(p.img||'')?p.img:ph(p);
 const wa=t=>`https://wa.me/${D.wa}?text=`+encodeURIComponent(t);
-['waTop','waHero','waVis','waFab'].forEach(i=>$('#'+i).href=wa('Hola, quiero información sobre KFANIme.'));
-const card=p=>`<button class="card" data-id="${esc(p.id)}"><img loading="lazy" src="${esc(src(p))}" alt="${esc(p.n)}, ${esc(p.s)}"><div class="ci"><small>${esc(p.s)}</small><b>${esc(p.n)}</b><div class="row"><span>${money(p.p)}</span><i class="st ${stc(p.st)}">${esc(p.st)}</i></div></div></button>`;
+fetch('products.json?v='+Date.now()).then(r=>r.json()).then(j=>{D=j;P=j.products||[];['waTop','waHero','waVis','waFab'].forEach(i=>$('#'+i).href=wa('Hola, quiero información sobre KFANIme.'));draw()}).catch(()=>{$('#grid').innerHTML='<p class="empty">No pudimos cargar el catálogo. Intenta de nuevo en un momento.</p>'});
+const card=p=>`<button class="card" data-id="${esc(p.id)}"><img loading="lazy" src="${esc(src(p))}" alt="${esc(p.n)}, ${esc(p.s)}"><div class="ci"><small>${esc(p.s)}</small><b>${esc(p.n)}</b><div class="row"><span>${money(p.p)}</span><i class="st ${stc(eff(p))}">${esc(eff(p))}</i></div></div></button>`;
 const inR=(p,m)=>{if(!m)return true;const[a,b]=m.split('-').map(Number);return p.p>=a&&p.p<b};
 const f={q:'',c:'',s:'',m:''};
 function draw(){
@@ -131,8 +118,27 @@ document.addEventListener('click',e=>{
  const c=e.target.closest('.card');if(c)openP(P.find(p=>p.id===c.dataset.id));
  });
 const open=(id,on)=>{$(id).classList.toggle('show',on);document.body.classList.toggle('lock',on)};
-function openP(p){if(!p)return;$('#mBody').innerHTML=`<img src="${esc(src(p))}" alt="${esc(p.n)}"><small>${esc(p.s)} · ${esc(p.c)}</small><h3>${esc(p.n)}</h3><p><b>${money(p.p)}</b> <i class="st ${stc(p.st)}">${esc(p.st)}</i></p><p class="muted">${esc(p.d||'Descripción de muestra: edítala desde el panel.')}</p><a class="btn" href="${wa(`Hola, me interesa ${p.n} (${money(p.p)}). ¿Está disponible?`)}">Consultar por WhatsApp</a>`;open('#modal',true)}
+function openP(p){if(!p)return;$('#mBody').innerHTML=`<img src="${esc(src(p))}" alt="${esc(p.n)}"><small>${esc(p.s)} · ${esc(p.c)}</small><h3>${esc(p.n)}</h3><p><b>${money(p.p)}</b> <i class="st ${stc(eff(p))}">${esc(eff(p))}</i></p>${low(p)}<p class="muted">${esc(p.d||'Descripción de muestra: edítala desde el panel.')}</p><button class="btn" id="add" data-id="${esc(p.id)}" ${eff(p)==='Agotado'?'disabled':''}>${eff(p)==='Agotado'?'Agotado':'Agregar al carrito'}</button> <a class="btn g" href="${wa(`Hola, me interesa ${p.n} (${money(p.p)}). ¿Está disponible?`)}">Consultar por WhatsApp</a>`;open('#modal',true)}
 $('#mx').onclick=()=>open('#modal',false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){open('#modal',false)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){open('#modal',false);open('#cart',false)}});
+/* CARRITO: se guarda en el navegador del cliente; el pedido sale por WhatsApp */
+let C={};try{C=JSON.parse(localStorage.getItem('kf_cart'))||{}}catch(e){}
+const cnt=()=>{$('#cc').textContent=Object.values(C).reduce((a,b)=>a+b,0)};
+const saveC=()=>{try{localStorage.setItem('kf_cart',JSON.stringify(C))}catch(e){}cnt()};
+const lines=()=>Object.entries(C).map(([id,q])=>[P.find(p=>p.id===id),q]).map(([p,q])=>[p,p?Math.min(q,maxQ(p)):0]).filter(x=>x[0]&&x[1]>0);
+const tot=L=>L.reduce((a,[p,q])=>a+p.p*q,0);
+function cartView(){const L=lines();$('#cBody').innerHTML='<h3>Tu carrito</h3>'+(L.length?L.map(([p,q])=>`<div class="ci2"><img src="${esc(src(p))}" alt=""><span><b>${esc(p.n)}</b><small>${money(p.p)}${eff(p)==='Por encargo'?' · Por encargo':''}</small></span><span class="qty"><button data-q="-1" data-id="${esc(p.id)}" aria-label="Quitar uno">−</button>${q}<button data-q="1" data-id="${esc(p.id)}" aria-label="Agregar uno">+</button></span></div>`).join('')+`<p class="tot">Total <b>${money(tot(L))}</b></p><button class="btn" id="go">Continuar con el pedido</button>`:'<p class="empty">Tu carrito está vacío.</p>')}
+function checkout(){const L=lines();$('#cBody').innerHTML=`<h3>Tu pedido</h3><label>Nombre</label><input id="cn" autocomplete="name"><label>Entrega</label><select id="ce"><option>Retiro en tienda</option><option>Entrega a domicilio</option></select><div id="ca" hidden><label>Dirección</label><input id="cd" autocomplete="street-address"></div><label>Método de pago preferido</label><select id="cp"><option>Lo coordino por WhatsApp</option><option>Efectivo</option><option>Transferencia</option></select><label>Notas (opcional)</label><textarea id="cm" rows="2"></textarea><p class="tot">Total <b>${money(tot(L))}</b></p><p class="muted">El costo de envío, si aplica, se confirma por WhatsApp. El pago se coordina ahí, no en esta página.</p><button class="btn" id="send">Enviar pedido por WhatsApp</button> <button class="btn g" id="cb">Volver</button>`;
+ $('#ce').onchange=e=>{$('#ca').hidden=e.target.value!=='Entrega a domicilio'};$('#cb').onclick=cartView;
+ $('#send').onclick=()=>{const n=$('#cn').value.trim();if(!n){$('#cn').focus();return}const dom=$('#ce').value==='Entrega a domicilio';
+  const m=['Hola, quiero hacer este pedido en KFANIme:',...L.map(([p,q])=>`• ${q} x ${p.n} (${money(p.p)}) = ${money(p.p*q)}${eff(p)==='Por encargo'?' [por encargo]':''}`),`Total: ${money(tot(L))}`,`Nombre: ${n}`,`Entrega: ${$('#ce').value}`,...(dom?[`Dirección: ${$('#cd').value.trim()||'(por confirmar)'}`]:[]),`Pago: ${$('#cp').value}`,...($('#cm').value.trim()?[`Notas: ${$('#cm').value.trim()}`]:[])].join('\n');
+  const u=wa(m);C={};saveC();$('#cBody').innerHTML=`<h3>¡Casi listo!</h3><p>Se abrió WhatsApp con tu pedido. Envía el mensaje para que lo recibamos.</p><a class="btn" href="${esc(u)}">Abrir WhatsApp de nuevo</a>`;window.open(u,'_blank')}}
+$('#cartBtn').onclick=()=>{cartView();open('#cart',true)};$('#cx').onclick=()=>open('#cart',false);
+document.addEventListener('click',e=>{
+ const a=e.target.closest('#add');if(a){const pr=P.find(p=>p.id===a.dataset.id);if(pr&&(C[pr.id]||0)>=maxQ(pr)){a.textContent='Ya tienes el máximo disponible';return}C[a.dataset.id]=(C[a.dataset.id]||0)+1;saveC();a.textContent='Agregado ✓';return}
+ const q=e.target.closest('[data-q]');if(q){const id=q.dataset.id,pr=P.find(p=>p.id===id);if(+q.dataset.q>0&&pr&&(C[id]||0)>=maxQ(pr))return;C[id]=(C[id]||0)+ +q.dataset.q;if(C[id]<=0)delete C[id];saveC();cartView();return}
+ if(e.target.id==='go')checkout();
+});
+cnt();
 draw();
 </script></body></html>

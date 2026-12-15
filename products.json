@@ -1,0 +1,107 @@
+{
+ "wa": "NÚMERO",
+ "products": [
+  {
+   "id": "p1",
+   "n": "Llavero Héroe de fuego",
+   "s": "Colección Shonen",
+   "c": "Llaveros",
+   "p": 250,
+   "st": "Disponible"
+  },
+  {
+   "id": "p2",
+   "n": "Llavero Espada del alba",
+   "s": "Colección Fantasía",
+   "c": "Llaveros",
+   "p": 300,
+   "st": "Disponible",
+   "g": true
+  },
+  {
+   "id": "p3",
+   "n": "Collar Medallón místico",
+   "s": "Colección Fantasía",
+   "c": "Collares",
+   "p": 450,
+   "st": "Disponible",
+   "g": true
+  },
+  {
+   "id": "p4",
+   "n": "Collar Insignia del clan",
+   "s": "Colección Shonen",
+   "c": "Collares",
+   "p": 400,
+   "st": "Por encargo"
+  },
+  {
+   "id": "p5",
+   "n": "Pulsera Cuentas del destino",
+   "s": "Colección Fantasía",
+   "c": "Pulseras",
+   "p": 350,
+   "st": "Disponible",
+   "g": true
+  },
+  {
+   "id": "p6",
+   "n": "Pulsera Piloto estelar",
+   "s": "Colección Mecha",
+   "c": "Pulseras",
+   "p": 350,
+   "st": "Agotado"
+  },
+  {
+   "id": "p7",
+   "n": "Hoodie Rival eterno",
+   "s": "Colección Shonen",
+   "c": "Ropa y abrigos",
+   "p": 2200,
+   "st": "Por encargo",
+   "g": true
+  },
+  {
+   "id": "p8",
+   "n": "Chaqueta Escuadrón Alfa",
+   "s": "Colección Mecha",
+   "c": "Ropa y abrigos",
+   "p": 2800,
+   "st": "Disponible"
+  },
+  {
+   "id": "p9",
+   "n": "Figura Guerrero de pie",
+   "s": "Colección Shonen",
+   "c": "Figuras",
+   "p": 1800,
+   "st": "Disponible",
+   "g": true
+  },
+  {
+   "id": "p10",
+   "n": "Figura Mecha clásico",
+   "s": "Colección Mecha",
+   "c": "Figuras",
+   "p": 3200,
+   "st": "Por encargo"
+  },
+  {
+   "id": "p11",
+   "n": "Taza Tarde de té",
+   "s": "Colección Slice of Life",
+   "c": "Tazas",
+   "p": 600,
+   "st": "Disponible",
+   "g": true
+  },
+  {
+   "id": "p12",
+   "n": "Tote Club escolar",
+   "s": "Colección Slice of Life",
+   "c": "Accesorios",
+   "p": 500,
+   "st": "Disponible"
+  }
+ ]
+}

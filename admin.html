@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Administración · KFANIme</title>
+<style>
+:root{color-scheme:dark;box-sizing:border-box}*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:#0F1218;color:#ECE9E4;font:16px/1.5 system-ui,Inter,sans-serif;padding:16px 16px 110px;max-width:600px;margin:auto}
+h1{font-size:1.5rem;margin:6px 0 12px}label{display:block;font-size:.8rem;color:#9AA0AD;margin:12px 0 4px}
+input,select,textarea{width:100%;background:#171B24;border:1px solid #262B36;color:inherit;border-radius:12px;padding:11px 14px;font:inherit}
+.b{background:#FF4B2B;color:#fff;border:0;border-radius:99px;padding:12px 22px;font:600 1rem system-ui;cursor:pointer;margin-top:14px}.b.g{background:none;border:1px solid #262B36}.b:disabled{opacity:.4}
+.top{display:flex;justify-content:space-between;align-items:center}.m{color:#FFC36B}small{display:block;color:#9AA0AD}
+.row{display:flex;gap:12px;align-items:center;width:100%;background:#171B24;border:1px solid #262B36;border-radius:14px;padding:10px;margin-top:8px;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.row img{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#262B36}
+.rw{display:flex;gap:8px;align-items:stretch;margin-top:8px}.rw .row{margin-top:0;flex:1}.rw .b{margin:0;padding:8px 14px;font-size:.85rem}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#0F1218;border-top:1px solid #262B36;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));text-align:center}
+#pv{width:100%;max-height:280px;object-fit:contain;border-radius:14px;background:#171B24;margin-top:8px}.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS=['Llaveros','Collares','Pulseras','Ropa y abrigos','Figuras','Tazas','Accesorios'],ST=['Disponible','Por encargo','Agotado'],LS='kfanime_admin';
+let cfg=null;try{cfg=JSON.parse(localStorage.getItem(LS))}catch(e){}
+let data,sha,pend={},prev={},dirty=false;
+const money=n=>'RD$'+Number(n||0).toLocaleString('es-DO');
+const b64=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(o)};
+const api=(p,o={})=>fetch(`https://api.github.com/repos/${cfg.user}/${cfg.repo}/contents/${p}`,{...o,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json','Content-Type':'application/json'}});
+async function load(){const r=await api('products.json?ref='+encodeURIComponent(cfg.branch));
+ if(!r.ok)throw new Error(r.status===401||r.status===403?'El token no tiene permiso o venció.':r.status===404?'No encontré products.json en ese repositorio.':'Error '+r.status);
+ const j=await r.json();sha=j.sha;data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g,'')),c=>c.charCodeAt(0))));data.products=data.products||[]}
+async function put(path,content,msg,s){const r=await api(path,{method:'PUT',body:JSON.stringify({message:msg,content,branch:cfg.branch,...(s?{sha:s}:{})})});
+ const j=await r.json();if(!r.ok)throw new Error(r.status===409||r.status===422?'Los datos cambiaron desde otro dispositivo. Recarga esta página y repite el cambio.':(j.message||'Error '+r.status));return j.content.sha}
+function setup(msg=''){$('#app').innerHTML=`<h1>Acceso de administrador</h1><p class="m">${esc(msg)}</p>
+ <label>Usuario de GitHub</label><input id="u" value="${esc(cfg?.user||'kfanime')}"><label>Nombre del repositorio</label><input id="r" value="${esc(cfg?.repo||'')}">
+ <label>Rama</label><input id="br" value="${esc(cfg?.branch||'main')}"><label>Token de acceso (se guarda solo en este dispositivo)</label><input id="t" type="password" autocomplete="off">
+ <button class="b" id="go">Entrar</button>`;
+ $('#go').onclick=async()=>{cfg={user:$('#u').value.trim(),repo:$('#r').value.trim(),branch:$('#br').value.trim()||'main',token:$('#t').value.trim()};
+  try{await load();try{localStorage.setItem(LS,JSON.stringify(cfg))}catch(e){}list()}catch(e){cfg=null;setup(e.message)}}}
+const thumb=p=>prev[p.img]||p.img||'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+function list(){const P=data.products;$('#app').innerHTML=`<div class="top"><h1>Productos</h1><button class="b g" id="out">Salir</button></div>
+ <label>Número de WhatsApp (solo dígitos, con código de país)</label><input id="wa" inputmode="numeric" value="${esc(data.wa)}">
+ <button class="b" id="nw">+ Nuevo producto</button>`+P.map((p,i)=>`<div class="rw"><button class="row" data-i="${i}"><img src="${esc(thumb(p))}" alt=""><span><b>${esc(p.n)}</b><small>${money(p.p)} · ${p.pz?'Personalizado':typeof p.q==='number'?'Stock: '+p.q:esc(p.st)}</small></span></button>${typeof p.q==='number'&&!p.pz?`<button class="b g sv" data-s="${i}">Vendí 1</button>`:''}</div>`).join('')+
+ `<div class="bar"><button class="b" id="pub" ${dirty?'':'disabled'} style="margin:0">Publicar cambios</button></div>`;
+ $('#wa').oninput=e=>{data.wa=e.target.value.replace(/\D/g,'');dirty=true;$('#pub').disabled=false};
+ $('#nw').onclick=()=>form(-1);$('#pub').onclick=publish;
+ $('#out').onclick=()=>{if(dirty&&!confirm('Hay cambios sin publicar. ¿Salir igual?'))return;try{localStorage.removeItem(LS)}catch(e){}cfg=null;dirty=false;setup()};
+ $('#app').onclick=e=>{const v=e.target.closest('.sv');if(v){const p=data.products[+v.dataset.s];p.q=Math.max(0,(p.q||0)-1);dirty=true;list();return}const r=e.target.closest('.row');if(r)form(+r.dataset.i)}}
+function form(i){const cur=i<0?{id:'p'+Date.now().toString(36),n:'',s:'',c:CATS[0],p:0,st:ST[0],d:'',img:'',g:false}:{...data.products[i]};
+ const o=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+ $('#app').innerHTML=`<h1>${i<0?'Nuevo producto':'Editar producto'}</h1><img id="pv" src="${esc(thumb(cur))}" alt="">
+ <label>Foto (cámara o galería)</label><input id="fi" type="file" accept="image/*"><label>Nombre</label><input id="n" value="${esc(cur.n)}">
+ <label>Serie</label><input id="s" value="${esc(cur.s)}" list="sl"><datalist id="sl">${[...new Set(data.products.map(p=>p.s))].map(s=>`<option value="${esc(s)}">`).join('')}</datalist>
+ <div class="f2"><div><label>Categoría</label><select id="c">${o(CATS,cur.c)}</select></div><div><label>Estado (si no usas stock)</label><select id="st">${o(ST,cur.st)}</select></div></div>
+ <label>Precio (RD$)</label><input id="p" type="number" min="0" value="${esc(cur.p)}"><label>Unidades en stock (vacío = sin control)</label><input id="q" type="number" min="0" value="${esc(cur.q??'')}"><label><input id="pz" type="checkbox" style="width:auto" ${cur.pz?'checked':''}> Personalizado (siempre disponible)</label><label>Descripción</label><textarea id="d" rows="3">${esc(cur.d)}</textarea>
+ <label><input id="g" type="checkbox" style="width:auto" ${cur.g?'checked':''}> Sugerido para regalar</label>
+ <button class="b" id="ok">Aceptar</button> <button class="b g" id="bk">Cancelar</button> ${i<0?'':'<button class="b g" id="del">Eliminar</button>'}`;
+ $('#fi').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const bm=await createImageBitmap(f),k=Math.min(1,1000/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
+  c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+  const u=c.toDataURL('image/jpeg',.82),path='images/'+Date.now().toString(36)+'.jpg';pend[path]=u.split(',')[1];prev[path]=u;cur.img=path;$('#pv').src=u}catch(x){alert('No pude leer esa imagen. Prueba con otra foto (JPG o PNG).')}};
+ $('#bk').onclick=list;
+ $('#ok').onclick=()=>{if(!$('#n').value.trim()){alert('Escribe el nombre.');return}
+  Object.assign(cur,{n:$('#n').value.trim(),s:$('#s').value.trim(),c:$('#c').value,st:$('#st').value,p:+$('#p').value||0,d:$('#d').value.trim(),g:$('#g').checked});const qv=$('#q').value;cur.q=qv===''?undefined:+qv;cur.pz=$('#pz').checked;
+  i<0?data.products.push(cur):data.products[i]=cur;dirty=true;list()};
+ if(i>=0)$('#del').onclick=()=>{if(confirm('¿Eliminar este producto?')){data.products.splice(i,1);dirty=true;list()}}}
+async function publish(){const b=$('#pub');b.disabled=true;b.textContent='Publicando…';
+ try{const used=new Set(data.products.map(p=>p.img));
+  for(const [path,c] of Object.entries(pend)){if(used.has(path))await put(path,c,'Subir imagen');delete pend[path]}
+  sha=await put('products.json',b64(JSON.stringify(data,null,1)+'\n'),'Actualizar catálogo',sha);dirty=false;list();
+  alert('Publicado. La página se actualiza en uno o dos minutos.')}
+ catch(e){alert(e.message);b.disabled=false;b.textContent='Publicar cambios'}}
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+(async()=>{if(cfg?.token){try{await load();list();return}catch(e){setup(e.message);return}}setup()})();
+</script></body></html>
